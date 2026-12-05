@@ -77,14 +77,25 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Your location is used on this device to calculate prayer times and the Qibla direction."
+          "locationWhenInUsePermission": "Your location is used on this device to calculate prayer times, the Qibla direction and nearby mosques."
         }
       ],
       [
         "expo-notifications",
         {
           "icon": "./assets/images/notification-icon.png",
-          "color": "#17735F"
+          "color": "#17735F",
+          "sounds": [
+            "./assets/sounds/adhan_haram.mp3",
+            "./assets/sounds/adhan_dosari.mp3",
+            "./assets/sounds/adhan_qatami.mp3",
+            "./assets/sounds/adhan_daghriri.mp3",
+            "./assets/sounds/adhan_yamani.mp3",
+            "./assets/sounds/adhan_dhahabi.mp3",
+            "./assets/sounds/adhan_aqsa.mp3",
+            "./assets/sounds/adhan_fajr_alafasy.mp3",
+            "./assets/sounds/adhan_fajr_haram.mp3"
+          ]
         }
       ],
       [
@@ -94,7 +105,8 @@
             "extraProguardRules": "-keep class * extends androidx.room.RoomDatabase { <init>(); }"
           }
         }
-      ]
+      ],
+      "@maplibre/maplibre-react-native"
     ],
     "experiments": {
       "typedRoutes": true,

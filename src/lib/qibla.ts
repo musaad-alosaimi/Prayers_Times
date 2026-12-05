@@ -17,6 +17,14 @@ export function distanceToKaabaKm(latitude: number, longitude: number): number {
   return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
+/**
+ * Whether the compass can be trusted to say the user is facing the Qibla. Accuracy runs from
+ * 0 (none) to 3 (high); 1 and below means the error may exceed 35 degrees on iOS.
+ */
+export function isCompassReliable(accuracy: number): boolean {
+  return accuracy >= 2;
+}
+
 export function normalizeDegrees(degrees: number): number {
   return ((degrees % 360) + 360) % 360;
 }

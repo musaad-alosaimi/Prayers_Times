@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The app language can differ from the phone's, so each direction has its own layout. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:id="@+id/widget_root"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  android:background="@drawable/prayer_widget_background"
+  android:layoutDirection="rtl"
+  android:padding="10dp">
+
+  <include layout="@layout/prayer_widget_content" />
+</FrameLayout>

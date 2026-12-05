@@ -1,0 +1,86 @@
+{
+    "logs": [
+        {
+            "outputFile": "expo.modules.prayerwidget.prayer-widget-release-2:/values/values.xml",
+            "map": [
+                {
+                    "source": "/Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/res/values/strings.xml",
+                    "from": {
+                        "startLines": "3,4,2",
+                        "startColumns": "2,2,2",
+                        "startOffsets": "111,215,53",
+                        "endColumns": "103,68,57",
+                        "endOffsets": "212,281,108"
+                    },
+                    "to": {
+                        "startLines": "2,3,4",
+                        "startColumns": "4,4,4",
+                        "startOffsets": "55,161,232",
+                        "endColumns": "105,70,59",
+                        "endOffsets": "156,227,287"
+                    }
+                },
+                {
+                    "source": "/Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/res/values/styles.xml",
+                    "from": {
+                        "startLines": "2,10,19,27",
+                        "startColumns": "2,2,2,2",
+                        "startOffsets": "53,346,711,1017",
+                        "endLines": "8,17,25,34",
+                        "endColumns": "10,10,10,10",
+                        "endOffsets": "342,707,1013,1366"
+                    },
+                    "to": {
+                        "startLines": "5,12,20,27",
+                        "startColumns": "4,4,4,4",
+                        "startOffsets": "292,586,952,1259",
+                        "endLines": "11,19,26,34",
+                        "endColumns": "10,10,10,10",
+                        "endOffsets": "581,947,1254,1608"
+                    }
+                }
+            ]
+        },
+        {
+            "outputFile": "expo.modules.prayerwidget.prayer-widget-mergeReleaseResources-0:/values/values.xml",
+            "map": [
+                {
+                    "source": "/Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/res/values/strings.xml",
+                    "from": {
+                        "startLines": "3,4,2",
+                        "startColumns": "2,2,2",
+                        "startOffsets": "111,215,53",
+                        "endColumns": "103,68,57",
+                        "endOffsets": "212,281,108"
+                    },
+                    "to": {
+                        "startLines": "2,3,4",
+                        "startColumns": "4,4,4",
+                        "startOffsets": "55,161,232",
+                        "endColumns": "105,70,59",
+                        "endOffsets": "156,227,287"
+                    }
+                },
+                {
+                    "source": "/Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/res/values/styles.xml",
+                    "from": {
+                        "startLines": "2,10,19,27",
+                        "startColumns": "2,2,2,2",
+                        "startOffsets": "53,346,711,1017",
+                        "endLines": "8,17,25,34",
+                        "endColumns": "10,10,10,10",
+                        "endOffsets": "342,707,1013,1366"
+                    },
+                    "to": {
+                        "startLines": "5,12,20,27",
+                        "startColumns": "4,4,4,4",
+                        "startOffsets": "292,586,952,1259",
+                        "endLines": "11,19,26,34",
+                        "endColumns": "10,10,10,10",
+                        "endOffsets": "581,947,1254,1608"
+                    }
+                }
+            ]
+        }
+    ]
+}

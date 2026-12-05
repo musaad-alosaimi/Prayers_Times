@@ -21,15 +21,29 @@ PRAYER TIMES
 • 30-day timetable
 
 CALCULATED FOR YOUR PLACE
-• Uses your location, or pick a city from the list
+• Uses your location, or search towns and villages by name, offline
 • Picks the usual calculation method for your country, and lets you change it
 • Standard or Hanafi time for Asr
 • Fine-tune each prayer by minutes, and adjust the Hijri date
 
 ALERTS
-• A notification at each prayer you choose
+• A notification at each prayer you choose, with the adhan or your phone's sound
+• Several adhan recordings, including from Makkah and Al-Aqsa, or add your own
 • Optional reminder before the prayer
 • Optional reminders for the morning and evening azkar
+
+HOME SCREEN WIDGET
+• The next prayer with a live countdown, and today's times
+
+RAMADAN
+• Countdown to imsak, Fajr and iftar
+• Suhoor alert
+• Quran completion plan with daily pages
+
+MOSQUES NEARBY (Saudi Arabia)
+• Map and list of mosques around you, from OpenStreetMap
+• Filter for Jumu'ah mosques, picked by their names, with your own corrections
+• Directions in Google Maps
 
 QIBLA
 • Compass pointing to the Kaaba, with the distance to Makkah
@@ -41,7 +55,7 @@ AZKAR AND TASBIH
 • Tasbih counter
 
 PRIVATE BY DESIGN
-No ads, no accounts, no tracking. Prayer times are calculated on your phone and work without a connection.
+No ads, no accounts, no tracking. Prayer times are calculated on your phone and work without a connection. The mosque map needs the internet.
 
 ## العربية (ar)
 
@@ -62,15 +76,29 @@ No ads, no accounts, no tracking. Prayer times are calculated on your phone and 
 • جدول لثلاثين يومًا
 
 محسوبة لمكانك
-• تعتمد على موقعك، أو اختر مدينتك من القائمة
+• تعتمد على موقعك، أو ابحث عن مدينتك أو قريتك بالاسم دون إنترنت
 • تختار طريقة الحساب المعتمدة في بلدك، ويمكنك تغييرها
 • وقت العصر على قول الجمهور أو المذهب الحنفي
 • تعديل كل صلاة بالدقائق، وتعديل التاريخ الهجري
 
 التنبيهات
-• إشعار عند كل صلاة تختارها
+• إشعار عند كل صلاة تختارها، بالأذان أو بصوت هاتفك
+• عدة تسجيلات للأذان، منها من مكة المكرمة والمسجد الأقصى، أو أضف تسجيلك
 • تذكير اختياري قبل الصلاة
 • تذكير اختياري بأذكار الصباح والمساء
+
+أداة الشاشة الرئيسية
+• الصلاة القادمة مع عدّ تنازلي، ومواقيت اليوم
+
+رمضان
+• عدّ تنازلي للإمساك والفجر والإفطار
+• تنبيه السحور
+• خطة لختم القرآن بورد يومي
+
+المساجد القريبة (المملكة العربية السعودية)
+• خريطة وقائمة بالمساجد حولك من بيانات OpenStreetMap
+• عرض الجوامع، وتُحدَّد من أسمائها
+• الاتجاهات عبر خرائط Google
 
 القبلة
 • بوصلة تشير إلى الكعبة المشرفة، مع المسافة إلى مكة
@@ -82,12 +110,12 @@ No ads, no accounts, no tracking. Prayer times are calculated on your phone and 
 • مسبحة إلكترونية
 
 خصوصيتك محفوظة
-بلا إعلانات ولا حسابات ولا تتبّع. تُحسب المواقيت داخل هاتفك وتعمل دون اتصال.
+بلا إعلانات ولا حسابات ولا تتبّع. تُحسب المواقيت داخل هاتفك وتعمل دون اتصال، أما خريطة المساجد فتحتاج إلى الإنترنت.
 
 ## What's new (version 2.0.0)
 
 English
-A complete rebuild: new design, Arabic and English, dark mode, accurate countdown, prayer alerts, new Qibla compass, more azkar, tasbih and a 30-day timetable.
+A complete rebuild: new design, Arabic and English, dark mode, prayer alerts with the adhan, a home screen widget, Ramadan tools, nearby mosques, new Qibla compass, more azkar, tasbih and a 30-day timetable.
 
 العربية
-إصدار جديد بالكامل: تصميم جديد، العربية والإنجليزية، الوضع الداكن، عدّ تنازلي دقيق، تنبيهات الصلاة، بوصلة قبلة جديدة، أذكار أكثر، مسبحة، وجدول لثلاثين يومًا.
+إصدار جديد بالكامل: تصميم جديد، العربية والإنجليزية، الوضع الداكن، تنبيهات الصلاة بالأذان، أداة للشاشة الرئيسية، أدوات رمضان، المساجد القريبة، بوصلة قبلة جديدة، أذكار أكثر، مسبحة، وجدول لثلاثين يومًا.

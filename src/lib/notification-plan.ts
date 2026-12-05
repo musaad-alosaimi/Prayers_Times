@@ -1,5 +1,7 @@
+import { adhanIdFor, DEFAULT_ADHAN, DEFAULT_FAJR_ADHAN } from './adhan';
 import { addDays, civilDateOf, dateKey } from './civil-date';
 import { formatTime, localizeDigits, type ClockStyle } from './format';
+import { isRamadan } from './ramadan';
 import { computeDay, PRAYER_KEYS, type CalcSettings, type Place, type PrayerKey } from './prayer-times';
 import { STRINGS, type Language } from '@/i18n/strings';
 
@@ -8,18 +10,31 @@ export const MAX_PENDING = 60;
 const MAX_DAYS = 30;
 const AZKAR_DELAY_MINUTES = 30;
 
+export type AlertSound = 'default' | 'adhan';
+
 export type AlertSettings = {
+  /** What plays when a prayer time begins. The adhan is Android only. */
+  sound: AlertSound;
+  /** The chosen recording, and the one for Fajr or SAME_AS_OTHERS. */
+  adhanId: string;
+  fajrAdhanId: string;
+  /** Minutes before Fajr to wake for suhoor, during Ramadan. 0 is off. */
+  suhoorMinutes: number;
   prayers: Record<PrayerKey, boolean>;
   preReminderMinutes: number;
   azkarReminders: boolean;
 };
+
+export const DEFAULT_ADHAN_CHOICE = { adhanId: DEFAULT_ADHAN, fajrAdhanId: DEFAULT_FAJR_ADHAN };
 
 export type PlannedNotification = {
   id: string;
   date: Date;
   title: string;
   body: string;
-  channel: 'prayers' | 'reminders';
+  channel: 'prayers' | 'adhan' | 'reminders';
+  /** Which recording plays, on the adhan channel. */
+  adhanId?: string;
   /** Route opened when the notification is tapped. */
   url: string;
 };
@@ -31,9 +46,10 @@ export function buildNotificationPlan(input: {
   alerts: AlertSettings;
   language: Language;
   clock: ClockStyle;
+  hijriOffset?: number;
   limit?: number;
 }): PlannedNotification[] {
-  const { now, place, calc, alerts, language, clock, limit = MAX_PENDING } = input;
+  const { now, place, calc, alerts, language, clock, hijriOffset = 0, limit = MAX_PENDING } = input;
   const strings = STRINGS[language];
   const text = strings.notifications;
   const start = civilDateOf(now, place.timeZone);
@@ -55,7 +71,9 @@ export function buildNotificationPlan(input: {
         date: at,
         title: key === 'sunrise' ? text.sunriseTitle : text.prayerTitle(name),
         body: key === 'sunrise' ? text.sunriseBody(time(at)) : text.prayerBody(name, time(at)),
-        channel: 'prayers',
+        ...(key !== 'sunrise' && alerts.sound === 'adhan'
+          ? { channel: 'adhan' as const, adhanId: adhanIdFor(key, alerts) }
+          : { channel: 'prayers' as const }),
         url: '/',
       });
       if (alerts.preReminderMinutes > 0 && key !== 'sunrise') {
@@ -68,6 +86,17 @@ export function buildNotificationPlan(input: {
           url: '/',
         });
       }
+    }
+
+    if (alerts.suhoorMinutes > 0 && isRamadan(day.date, hijriOffset)) {
+      batch.push({
+        id: `suhoor-${stamp}`,
+        date: new Date(day.times.fajr.getTime() - alerts.suhoorMinutes * 60_000),
+        title: text.suhoorTitle,
+        body: text.suhoorBody(localizeDigits(alerts.suhoorMinutes, language), time(day.times.fajr)),
+        channel: 'prayers',
+        url: '/ramadan',
+      });
     }
 
     if (alerts.azkarReminders) {

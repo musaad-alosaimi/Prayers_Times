@@ -3,12 +3,14 @@ import { isRunningInExpoGo } from 'expo';
 import * as TaskManager from 'expo-task-manager';
 
 import { rescheduleNotifications } from './notifications';
+import { syncWidget } from './widget';
 
 const TASK = 'refresh-prayer-alerts';
 
 // Must run at module scope: the system can start the app just to execute this.
 TaskManager.defineTask(TASK, async () => {
   try {
+    syncWidget();
     await rescheduleNotifications();
     return BackgroundTask.BackgroundTaskResult.Success;
   } catch {
@@ -16,7 +18,7 @@ TaskManager.defineTask(TASK, async () => {
   }
 });
 
-/** Tops up scheduled alerts about twice a day, so they continue if the app stays closed. */
+/** Tops up scheduled alerts and the widget about twice a day, so they continue if the app stays closed. */
 export async function registerBackgroundRefresh(): Promise<void> {
   if (isRunningInExpoGo()) return;
   try {

@@ -95,7 +95,7 @@ export function PrayerList({
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingStart: spacing.lg, paddingEnd: spacing.sm, minHeight: 58 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingStart: spacing.lg, paddingEnd: spacing.sm, minHeight: 55 },
   main: { flex: 1, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: spacing.sm },
   passed: { opacity: 0.5 },
   name: { fontSize: 17, fontWeight: '600' },

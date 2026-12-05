@@ -1,0 +1,58 @@
+-- Merging decision tree log ---
+manifest
+ADDED from /Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml:1:1-21:12
+INJECTED from /Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml:1:1-21:12
+	package
+		INJECTED from /Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml
+	xmlns:android
+		ADDED from /Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml:1:11-69
+uses-permission#android.permission.RECEIVE_BOOT_COMPLETED
+ADDED from /Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml:2:3-79
+	android:name
+		ADDED from /Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml:2:20-76
+application
+ADDED from /Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml:4:3-20:17
+receiver#expo.modules.prayerwidget.PrayerWidgetProvider
+ADDED from /Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml:5:5-19:16
+	android:label
+		ADDED from /Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml:8:7-49
+	android:exported
+		ADDED from /Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml:7:7-31
+	android:name
+		ADDED from /Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml:6:7-68
+intent-filter#action:name:android.appwidget.action.APPWIDGET_UPDATE+action:name:android.intent.action.BOOT_COMPLETED+action:name:android.intent.action.MY_PACKAGE_REPLACED+action:name:android.intent.action.TIMEZONE_CHANGED+action:name:android.intent.action.TIME_SET
+ADDED from /Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml:9:7-15:23
+action#android.appwidget.action.APPWIDGET_UPDATE
+ADDED from /Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml:10:9-76
+	android:name
+		ADDED from /Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml:10:17-73
+action#android.intent.action.BOOT_COMPLETED
+ADDED from /Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml:11:9-71
+	android:name
+		ADDED from /Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml:11:17-68
+action#android.intent.action.MY_PACKAGE_REPLACED
+ADDED from /Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml:12:9-76
+	android:name
+		ADDED from /Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml:12:17-73
+action#android.intent.action.TIME_SET
+ADDED from /Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml:13:9-65
+	android:name
+		ADDED from /Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml:13:17-62
+action#android.intent.action.TIMEZONE_CHANGED
+ADDED from /Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml:14:9-73
+	android:name
+		ADDED from /Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml:14:17-70
+meta-data#android.appwidget.provider
+ADDED from /Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml:16:7-18:54
+	android:resource
+		ADDED from /Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml:18:9-51
+	android:name
+		ADDED from /Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml:17:9-50
+uses-sdk
+INJECTED from /Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from /Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml
+INJECTED from /Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml
+	android:targetSdkVersion
+		INJECTED from /Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from /Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml

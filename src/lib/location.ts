@@ -3,13 +3,15 @@ import * as Location from 'expo-location';
 import { Platform } from 'react-native';
 
 import { nearestCity, type City } from '@/data/cities';
+import { choosePlaceName } from '@/lib/place-name';
+import { nearestPlace } from '@/lib/places';
+import { openPlaces } from '@/lib/places-db';
 import { STRINGS } from '@/i18n/strings';
 import { useSettings, type SavedLocation } from '@/store/settings';
 
 export type RefreshResult = 'ok' | 'denied' | 'unavailable';
 
 const FIX_TIMEOUT_MS = 15_000;
-const NEARBY_KM = 40;
 
 function withTimeout<T>(promise: Promise<T>, milliseconds: number): Promise<T> {
   return new Promise((resolve, reject) => {
@@ -18,28 +20,35 @@ function withTimeout<T>(promise: Promise<T>, milliseconds: number): Promise<T> {
   });
 }
 
+async function closestSaved(latitude: number, longitude: number) {
+  try {
+    const db = await openPlaces();
+    return db ? await nearestPlace(db, latitude, longitude) : null;
+  } catch {
+    return null;
+  }
+}
+
 async function describePlace(latitude: number, longitude: number) {
-  const nearby = nearestCity(latitude, longitude);
-  const isNearby = nearby.km <= NEARBY_KM;
+  const major = nearestCity(latitude, longitude);
+  const closest = await closestSaved(latitude, longitude);
+  // Offline, the country (which picks the calculation method) comes from the closest saved place.
+  const savedCountry = closest?.place.countryCode ?? (major.km <= 300 ? major.city.countryCode : null);
+  const unnamed = { en: STRINGS.en.location.myLocation, ar: STRINGS.ar.location.myLocation };
   try {
     // Uses the operating system's geocoder. Needs a network connection.
     const [address] = await withTimeout(Location.reverseGeocodeAsync({ latitude, longitude }), 6000);
     const label = address?.city || address?.subregion || address?.region;
     if (label) {
       return {
-        countryCode: address.isoCountryCode ?? nearby.city.countryCode,
-        name: isNearby ? { en: nearby.city.en, ar: nearby.city.ar } : { en: label, ar: label },
+        countryCode: address.isoCountryCode ?? savedCountry,
+        name: choosePlaceName(major, label, closest) ?? unnamed,
       };
     }
   } catch {
-    // Offline: fall back to the bundled city list below.
+    // Offline: fall back to the places saved in the app.
   }
-  return {
-    countryCode: nearby.km <= 300 ? nearby.city.countryCode : null,
-    name: isNearby
-      ? { en: nearby.city.en, ar: nearby.city.ar }
-      : { en: STRINGS.en.location.myLocation, ar: STRINGS.ar.location.myLocation },
-  };
+  return { countryCode: savedCountry, name: choosePlaceName(major, null, closest) ?? unnamed };
 }
 
 /** A recent cached fix is enough for prayer times; otherwise waits for a new one. */

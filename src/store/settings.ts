@@ -3,8 +3,10 @@ import { persist } from 'zustand/middleware';
 
 import { deviceStorage } from './storage';
 import type { Language } from '@/i18n/strings';
+import type { CustomAdhan } from '@/lib/adhan';
 import type { ClockStyle } from '@/lib/format';
-import type { AlertSettings } from '@/lib/notification-plan';
+import type { JumuahFix } from '@/lib/mosques';
+import { DEFAULT_ADHAN_CHOICE, type AlertSettings } from '@/lib/notification-plan';
 import { DEFAULT_CALC, type CalcSettings, type Place, type PrayerKey, type SalahKey } from '@/lib/prayer-times';
 
 export type SavedLocation = Place & {
@@ -27,6 +29,12 @@ export type Settings = {
   azkarScale: number;
   showTranslation: boolean;
   showTransliteration: boolean;
+  /** Minutes before Fajr shown as imsak in Ramadan. A precaution: the fast begins at Fajr. */
+  imsakMinutes: number;
+  /** Adhan recordings added from this phone. */
+  customAdhans: CustomAdhan[];
+  /** Corrections to which mosques hold Friday prayer. */
+  mosqueFixes: JumuahFix[];
 };
 
 type Actions = {
@@ -45,6 +53,9 @@ export const DEFAULT_SETTINGS: Settings = {
   hijriOffset: 0,
   notificationsEnabled: false,
   alerts: {
+    sound: 'default',
+    ...DEFAULT_ADHAN_CHOICE,
+    suhoorMinutes: 0,
     prayers: { fajr: true, sunrise: false, dhuhr: true, asr: true, maghrib: true, isha: true },
     preReminderMinutes: 0,
     azkarReminders: false,
@@ -54,6 +65,9 @@ export const DEFAULT_SETTINGS: Settings = {
   azkarScale: 1,
   showTranslation: true,
   showTransliteration: false,
+  imsakMinutes: 10,
+  customAdhans: [],
+  mosqueFixes: [],
 };
 
 export const useSettings = create<Settings & Actions>()(
@@ -71,6 +85,15 @@ export const useSettings = create<Settings & Actions>()(
           },
         })),
     }),
-    { name: 'settings', version: 1, storage: deviceStorage },
+    {
+      name: 'settings',
+      version: 1,
+      storage: deviceStorage,
+      // Alert options added by an update keep their defaults for people with saved settings.
+      merge: (saved, current) => {
+        const stored = (saved ?? {}) as Partial<Settings>;
+        return { ...current, ...stored, alerts: { ...current.alerts, ...stored.alerts } };
+      },
+    },
   ),
 );

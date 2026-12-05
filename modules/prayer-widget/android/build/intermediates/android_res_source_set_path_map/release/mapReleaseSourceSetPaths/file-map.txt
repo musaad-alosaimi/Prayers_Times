@@ -1,0 +1,9 @@
+expo.modules.prayerwidget.prayer-widget-pngs-0 /Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/build/generated/res/pngs/release
+expo.modules.prayerwidget.prayer-widget-updated_navigation_xml-1 /Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/build/generated/updated_navigation_xml/release
+expo.modules.prayerwidget.prayer-widget-mergeReleaseResources-2 /Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/build/intermediates/incremental/release/mergeReleaseResources/merged.dir
+expo.modules.prayerwidget.prayer-widget-mergeReleaseResources-3 /Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/build/intermediates/incremental/release/mergeReleaseResources/stripped.dir
+expo.modules.prayerwidget.prayer-widget-release-4 /Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/build/intermediates/merged_res/release/mergeReleaseResources
+expo.modules.prayerwidget.prayer-widget-release-5 /Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/build/intermediates/packaged_res/release/packageReleaseResources
+expo.modules.prayerwidget.prayer-widget-main-6 /Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/res
+expo.modules.prayerwidget.prayer-widget-release-7 /Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/release/res
+gradleHome-0 /Users/musaeddeveloper/.gradle

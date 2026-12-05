@@ -106,12 +106,15 @@ export function Divider() {
 export function Row({
   icon,
   label,
+  hint,
   value,
   onPress,
   selected,
 }: {
   icon?: IconName;
   label: string;
+  /** A second, quieter line under the label. */
+  hint?: string;
   value?: string;
   onPress?: () => void;
   /** Shows a check mark instead of a chevron, for pick lists. */
@@ -126,7 +129,14 @@ export function Row({
       accessibilityState={selected === undefined ? undefined : { selected }}
       style={({ pressed }) => [styles.row, pressed && { backgroundColor: theme.surfaceAlt }]}>
       {icon ? <Ionicons name={icon} size={22} color={theme.accent} /> : null}
-      <Txt style={styles.rowLabel}>{label}</Txt>
+      <View style={styles.rowLabel}>
+        <Txt>{label}</Txt>
+        {hint ? (
+          <Txt variant="caption" muted>
+            {hint}
+          </Txt>
+        ) : null}
+      </View>
       {value ? (
         <Txt muted numberOfLines={1} style={styles.rowValue}>
           {value}

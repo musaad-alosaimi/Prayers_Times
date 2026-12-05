@@ -55,10 +55,13 @@ export function Sky({
   period,
   children,
   style,
+  skylineDrop = 0,
 }: {
   period: PrayerKey;
   children: ReactNode;
   style?: StyleProp<ViewStyle>;
+  /** Sinks the skyline below the edge, so it stays clear of text in a short header. */
+  skylineDrop?: number;
 }) {
   const night = period === 'isha' || period === 'fajr';
   return (
@@ -70,7 +73,7 @@ export function Sky({
           ))}
         </Svg>
       ) : null}
-      <View style={styles.skyline} pointerEvents="none">
+      <View style={[styles.skyline, { bottom: -skylineDrop }]} pointerEvents="none">
         <Skyline />
       </View>
       {children}
@@ -80,5 +83,5 @@ export function Sky({
 
 const styles = StyleSheet.create({
   sky: { overflow: 'hidden' },
-  skyline: { position: 'absolute', bottom: 0, start: 0, end: 0 },
+  skyline: { position: 'absolute', start: 0, end: 0 },
 });

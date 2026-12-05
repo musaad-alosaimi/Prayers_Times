@@ -1,0 +1,51 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="expo.modules.prayerwidget" >
+4
+5    <uses-sdk android:minSdkVersion="24" />
+5-->INJECTED
+5-->INJECTED
+6
+7    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+7-->/Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml:2:3-79
+7-->/Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml:2:20-76
+8
+9    <application>
+9-->/Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml:4:3-20:17
+10        <receiver
+10-->/Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml:5:5-19:16
+11            android:name="expo.modules.prayerwidget.PrayerWidgetProvider"
+11-->/Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml:6:7-68
+12            android:exported="false"
+12-->/Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml:7:7-31
+13            android:label="@string/prayer_widget_name" >
+13-->/Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml:8:7-49
+14            <intent-filter>
+14-->/Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml:9:7-15:23
+15                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+15-->/Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml:10:9-76
+15-->/Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml:10:17-73
+16                <action android:name="android.intent.action.BOOT_COMPLETED" />
+16-->/Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml:11:9-71
+16-->/Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml:11:17-68
+17                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+17-->/Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml:12:9-76
+17-->/Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml:12:17-73
+18                <action android:name="android.intent.action.TIME_SET" />
+18-->/Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml:13:9-65
+18-->/Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml:13:17-62
+19                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+19-->/Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml:14:9-73
+19-->/Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml:14:17-70
+20            </intent-filter>
+21
+22            <meta-data
+22-->/Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml:16:7-18:54
+23                android:name="android.appwidget.provider"
+23-->/Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml:17:9-50
+24                android:resource="@xml/prayer_widget_info" />
+24-->/Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/AndroidManifest.xml:18:9-51
+25        </receiver>
+26    </application>
+27
+28</manifest>

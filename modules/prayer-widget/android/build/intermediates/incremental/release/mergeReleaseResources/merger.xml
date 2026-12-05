@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merger version="3"><dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="main$Generated" generated="true" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"><source path="/Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/res"/></dataSet><dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="main" generated-set="main$Generated" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~:!&lt;dir>navigation"><source path="/Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/res"><file name="prayer_widget_highlight" path="/Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/res/drawable/prayer_widget_highlight.xml" qualifiers="" type="drawable"/><file name="prayer_widget_background" path="/Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/res/drawable/prayer_widget_background.xml" qualifiers="" type="drawable"/><file name="prayer_widget_rtl" path="/Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/res/layout/prayer_widget_rtl.xml" qualifiers="" type="layout"/><file name="prayer_widget_preview" path="/Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/res/layout/prayer_widget_preview.xml" qualifiers="" type="layout"/><file name="prayer_widget_ltr" path="/Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/res/layout/prayer_widget_ltr.xml" qualifiers="" type="layout"/><file name="prayer_widget_content" path="/Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/res/layout/prayer_widget_content.xml" qualifiers="" type="layout"/><file path="/Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/res/values/styles.xml" qualifiers=""><style name="PrayerWidgetCaption">
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:ellipsize">end</item>
+    <item name="android:maxLines">1</item>
+    <item name="android:textColor">#B8E0D8</item>
+    <item name="android:textSize">12sp</item>
+  </style><style name="PrayerWidgetCell">
+    <item name="android:layout_width">0dp</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:layout_weight">1</item>
+    <item name="android:gravity">center_horizontal</item>
+    <item name="android:orientation">vertical</item>
+    <item name="android:paddingVertical">3dp</item>
+  </style><style name="PrayerWidgetCellName">
+    <item name="android:layout_width">wrap_content</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:maxLines">1</item>
+    <item name="android:textColor">#B8E0D8</item>
+    <item name="android:textSize">11sp</item>
+  </style><style name="PrayerWidgetCellTime">
+    <item name="android:layout_width">wrap_content</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:maxLines">1</item>
+    <item name="android:textColor">#FFFFFF</item>
+    <item name="android:textSize">13sp</item>
+    <item name="android:textStyle">bold</item>
+  </style></file><file path="/Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/res/values/strings.xml" qualifiers=""><string name="prayer_widget_name">Prayer times</string><string name="prayer_widget_description">The next prayer with a countdown, and today’s times</string><string name="prayer_widget_empty">Open the app to set up</string></file><file name="prayer_widget_info" path="/Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/res/xml/prayer_widget_info.xml" qualifiers="" type="xml"/><file path="/Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/main/res/values-ar/strings.xml" qualifiers="ar"><string name="prayer_widget_name">مواقيت الصلاة</string><string name="prayer_widget_description">الصلاة القادمة مع العد التنازلي، ومواقيت اليوم</string><string name="prayer_widget_empty">افتح التطبيق للإعداد</string></file></source></dataSet><dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="release$Generated" generated="true" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"><source path="/Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/release/res"/></dataSet><dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="release" generated-set="release$Generated" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~:!&lt;dir>navigation"><source path="/Users/musaeddeveloper/Desktop/Prayers_Times/modules/prayer-widget/android/src/release/res"/></dataSet><dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="generated$Generated" generated="true" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"/><dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="generated" generated-set="generated$Generated" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~:!&lt;dir>navigation"/><mergedItems/></merger>

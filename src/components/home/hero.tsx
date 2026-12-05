@@ -6,31 +6,30 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Sky } from '@/components/sky';
 import { useLanguage } from '@/i18n/language';
 import { weekdayOf } from '@/lib/civil-date';
-import { formatCountdown, formatGregorian, formatHijri, splitTime } from '@/lib/format';
-import { toHijri } from '@/lib/hijri';
+import { formatCountdown, splitTime } from '@/lib/format';
 import { getIqama, type Moment, type PrayerEvent } from '@/lib/prayer-times';
 import { useSettings, type SavedLocation } from '@/store/settings';
 import { radius, spacing } from '@/theme';
 
 export function Hero({ moment, now, location }: { moment: Moment; now: Date; location: SavedLocation }) {
-  const { t, language, isRTL } = useLanguage();
+  const { t, language } = useLanguage();
   const insets = useSafeAreaInsets();
   const clock = useSettings((state) => state.clock);
-  const hijriOffset = useSettings((state) => state.hijriOffset);
   const showIqama = useSettings((state) => state.showIqama);
   const iqamaMinutes = useSettings((state) => state.iqamaMinutes);
 
-  const { next, current, progress, today } = moment;
+  const { next, current, progress } = moment;
   const nameOf = (event: PrayerEvent) =>
     event.key === 'dhuhr' && weekdayOf(event.date) === 5 ? t.jumuah : t.prayers[event.key];
   const time = splitTime(next.time, { timeZone: location.timeZone, clock, language });
   const iqama = showIqama ? getIqama(now, current, iqamaMinutes) : null;
 
   return (
-    <Sky period={current.key} style={[styles.hero, { paddingTop: insets.top + spacing.sm }]}>
+    <Sky period={current.key} skylineDrop={28} style={[styles.hero, { paddingTop: insets.top + spacing.xs }]}>
       <View style={styles.topRow}>
         <Pressable
           onPress={() => router.push('/location')}
+          hitSlop={6}
           accessibilityRole="button"
           accessibilityLabel={`${t.home.changeLocation}: ${location.name[language]}`}
           style={styles.chip}>
@@ -42,6 +41,7 @@ export function Hero({ moment, now, location }: { moment: Moment; now: Date; loc
         </Pressable>
         <Pressable
           onPress={() => router.push('/timetable')}
+          hitSlop={6}
           accessibilityRole="button"
           accessibilityLabel={t.home.timetable}
           style={styles.iconButton}>
@@ -51,14 +51,27 @@ export function Hero({ moment, now, location }: { moment: Moment; now: Date; loc
 
       <View style={styles.center}>
         <Text style={styles.eyebrow}>{t.home.nextPrayer}</Text>
-        <Text style={styles.name}>{nameOf(next)}</Text>
-        <Text style={styles.time}>
-          {time.clock}
-          {time.period ? <Text style={styles.period}> {time.period}</Text> : null}
-        </Text>
-        <View style={styles.countdownPill}>
-          <Text style={styles.countdown}>{formatCountdown(next.time.getTime() - now.getTime(), language)}</Text>
-          <Text style={styles.remaining}>{t.home.remaining}</Text>
+        <View style={styles.nextRow}>
+          <Text style={styles.name}>{nameOf(next)}</Text>
+          <Text style={styles.time}>
+            {time.clock}
+            {time.period ? <Text style={styles.period}> {time.period}</Text> : null}
+          </Text>
+        </View>
+        {/* The iqama countdown sits beside the other one, so it costs no height when both fit. */}
+        <View style={styles.pills}>
+          <View style={styles.countdownPill}>
+            <Text style={styles.countdown}>{formatCountdown(next.time.getTime() - now.getTime(), language)}</Text>
+            <Text style={styles.remaining}>{t.home.remaining}</Text>
+          </View>
+          {iqama ? (
+            <View style={styles.iqama}>
+              <Ionicons name="timer-outline" size={16} color="#1D1B16" />
+              <Text style={styles.iqamaText}>
+                {t.home.iqamaIn(nameOf(current))} {formatCountdown(iqama.time.getTime() - now.getTime(), language)}
+              </Text>
+            </View>
+          ) : null}
         </View>
 
         <View
@@ -71,22 +84,6 @@ export function Hero({ moment, now, location }: { moment: Moment; now: Date; loc
           <Text style={styles.trackLabel}>{nameOf(current)}</Text>
           <Text style={styles.trackLabel}>{nameOf(next)}</Text>
         </View>
-
-        {iqama ? (
-          <View style={styles.iqama}>
-            <Ionicons name="timer-outline" size={16} color="#1D1B16" />
-            <Text style={styles.iqamaText}>
-              {t.home.iqamaIn(nameOf(current))} {formatCountdown(iqama.time.getTime() - now.getTime(), language)}
-            </Text>
-          </View>
-        ) : null}
-      </View>
-
-      <View style={styles.dates}>
-        <Text style={styles.hijri}>{formatHijri(toHijri(today.date, hijriOffset), language)}</Text>
-        <Text style={[styles.gregorian, isRTL && { writingDirection: 'rtl' }]}>
-          {formatGregorian(today.date, language)}
-        </Text>
       </View>
     </Sky>
   );
@@ -95,10 +92,10 @@ export function Hero({ moment, now, location }: { moment: Moment; now: Date; loc
 const styles = StyleSheet.create({
   hero: {
     paddingHorizontal: spacing.lg,
-    paddingBottom: spacing.xxl + spacing.lg,
-    borderBottomLeftRadius: 28,
-    borderBottomRightRadius: 28,
-    gap: spacing.lg,
+    paddingBottom: 14,
+    borderBottomLeftRadius: 24,
+    borderBottomRightRadius: 24,
+    gap: spacing.xs,
   },
   topRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: spacing.md },
   chip: {
@@ -107,46 +104,47 @@ const styles = StyleSheet.create({
     gap: 6,
     backgroundColor: '#FFFFFF24',
     paddingHorizontal: spacing.md,
-    height: 38,
+    height: 36,
     borderRadius: radius.pill,
     flexShrink: 1,
   },
   chipText: { color: '#FFFFFF', fontSize: 15, fontWeight: '600', flexShrink: 1 },
   iconButton: {
-    width: 38,
-    height: 38,
-    borderRadius: 19,
+    width: 36,
+    height: 36,
+    borderRadius: 18,
     backgroundColor: '#FFFFFF24',
     alignItems: 'center',
     justifyContent: 'center',
   },
   center: { alignItems: 'center' },
-  eyebrow: { color: '#FFFFFFC7', fontSize: 14, fontWeight: '600' },
-  name: { color: '#FFFFFF', fontSize: 34, lineHeight: 48, fontWeight: '800' },
-  time: { color: '#FFFFFF', fontSize: 54, lineHeight: 64, fontWeight: '200', fontVariant: ['tabular-nums'] },
-  period: { fontSize: 22, fontWeight: '400' },
+  eyebrow: { color: '#FFFFFFC7', fontSize: 13, lineHeight: 18, fontWeight: '600' },
+  nextRow: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'baseline', columnGap: 14 },
+  name: { color: '#FFFFFF', fontSize: 28, lineHeight: 46, fontWeight: '800' },
+  time: { color: '#FFFFFF', fontSize: 38, lineHeight: 46, fontWeight: '300', fontVariant: ['tabular-nums'] },
+  period: { fontSize: 18, fontWeight: '400' },
+  pills: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: spacing.sm, marginTop: 2 },
   countdownPill: {
     flexDirection: 'row',
     alignItems: 'baseline',
     gap: 6,
     backgroundColor: '#00000038',
     paddingHorizontal: spacing.lg,
-    paddingVertical: 7,
+    paddingVertical: spacing.xs,
     borderRadius: radius.pill,
-    marginTop: spacing.xs,
   },
-  countdown: { color: '#FFFFFF', fontSize: 19, fontWeight: '700', fontVariant: ['tabular-nums'] },
+  countdown: { color: '#FFFFFF', fontSize: 18, fontWeight: '700', fontVariant: ['tabular-nums'] },
   remaining: { color: '#FFFFFFC7', fontSize: 13 },
   track: {
     alignSelf: 'stretch',
     height: 4,
     borderRadius: 2,
     backgroundColor: '#FFFFFF33',
-    marginTop: spacing.lg,
+    marginTop: 10,
     overflow: 'hidden',
   },
   fill: { height: 4, borderRadius: 2, backgroundColor: '#FFD879' },
-  trackLabels: { alignSelf: 'stretch', flexDirection: 'row', justifyContent: 'space-between', marginTop: 6 },
+  trackLabels: { alignSelf: 'stretch', flexDirection: 'row', justifyContent: 'space-between', marginTop: spacing.xs },
   trackLabel: { color: '#FFFFFFC7', fontSize: 12 },
   iqama: {
     flexDirection: 'row',
@@ -156,10 +154,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     paddingVertical: 6,
     borderRadius: radius.pill,
-    marginTop: spacing.md,
   },
   iqamaText: { color: '#1D1B16', fontWeight: '700', fontSize: 13, fontVariant: ['tabular-nums'] },
-  dates: { alignItems: 'center' },
-  hijri: { color: '#FFFFFF', fontSize: 16, fontWeight: '700' },
-  gregorian: { color: '#FFFFFFC7', fontSize: 13, marginTop: 2 },
 });

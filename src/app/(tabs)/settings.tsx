@@ -1,10 +1,11 @@
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
-import { View } from 'react-native';
+import { Alert, View } from 'react-native';
 
 import { Card, Divider, Row, Screen, Section, Segmented, Txt } from '@/components/ui';
 import { useLanguage } from '@/i18n/language';
 import { resolveMethod } from '@/lib/methods';
+import { hasWidget, requestAddWidget } from '@/lib/widget';
 import { useSettings } from '@/store/settings';
 import { spacing } from '@/theme';
 
@@ -29,6 +30,19 @@ export default function SettingsScreen() {
           label={t.settings.notifications}
           onPress={() => router.push('/settings/notifications')}
         />
+        {hasWidget ? (
+          <>
+            <Divider />
+            <Row
+              icon="apps-outline"
+              label={t.widget.add}
+              hint={t.widget.addHint}
+              onPress={() => {
+                if (!requestAddWidget()) Alert.alert(t.widget.add, t.widget.unsupported);
+              }}
+            />
+          </>
+        ) : null}
       </Card>
 
       <Section label={t.settings.calculation}>

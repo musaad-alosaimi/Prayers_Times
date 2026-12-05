@@ -1,7 +1,8 @@
 import { useFocusEffect } from 'expo-router';
 import { Fragment, useCallback, useState } from 'react';
-import { AppState, Linking } from 'react-native';
+import { AppState, Linking, Platform } from 'react-native';
 
+import { AdhanPicker } from '@/components/adhan-picker';
 import { OnTimeAlertsCard } from '@/components/on-time-alerts-card';
 import { Button, Card, Divider, Screen, Section, Segmented, SwitchRow, Txt } from '@/components/ui';
 import { useLanguage } from '@/i18n/language';
@@ -43,6 +44,9 @@ export default function NotificationsScreen() {
   };
 
   const { updateAlerts, togglePrayerAlert } = useSettings.getState();
+  const testButton = (
+    <Button kind="secondary" icon="paper-plane-outline" label={t.notifications.test} onPress={() => void sendTestNotification()} />
+  );
 
   return (
     <Screen>
@@ -57,6 +61,21 @@ export default function NotificationsScreen() {
           <Txt>{t.notifications.denied}</Txt>
           <Button label={t.location.openSettings} onPress={() => void Linking.openSettings()} />
         </Card>
+      ) : null}
+
+      {Platform.OS === 'android' ? (
+        <Section label={t.notifications.sound} hint={t.notifications.soundHint}>
+          <Segmented
+            value={alerts.sound}
+            onChange={(sound) => updateAlerts({ sound })}
+            options={[
+              { value: 'default', label: t.notifications.soundDefault },
+              { value: 'adhan', label: t.notifications.soundAdhan },
+            ]}
+          />
+          {alerts.sound === 'adhan' ? <AdhanPicker /> : null}
+          {enabled && !blocked ? testButton : null}
+        </Section>
       ) : null}
 
       {enabled && !blocked ? (
@@ -93,7 +112,7 @@ export default function NotificationsScreen() {
             />
           </Card>
 
-          <Button kind="secondary" icon="paper-plane-outline" label={t.notifications.test} onPress={() => void sendTestNotification()} />
+          {Platform.OS === 'android' ? null : testButton}
         </>
       ) : null}
     </Screen>

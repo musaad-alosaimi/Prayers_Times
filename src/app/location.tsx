@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   FlatList,
@@ -13,9 +13,11 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button, Divider, Row, Txt } from '@/components/ui';
-import { searchCities } from '@/data/cities';
+import { searchCities, type City } from '@/data/cities';
 import { useLanguage } from '@/i18n/language';
 import { refreshDeviceLocation, selectCity, type RefreshResult } from '@/lib/location';
+import { mergeResults, searchPlaces, type FoundPlace } from '@/lib/places';
+import { openPlaces } from '@/lib/places-db';
 import { useSettings } from '@/store/settings';
 import { radius, spacing, useTheme } from '@/theme';
 
@@ -23,6 +25,41 @@ import { radius, spacing, useTheme } from '@/theme';
 function inputAlign(isRTL: boolean): 'left' | 'right' {
   const mirrored = Platform.OS === 'ios' && I18nManager.isRTL;
   return isRTL !== mirrored ? 'right' : 'left';
+}
+
+const SEARCH_DELAY_MS = 200;
+
+/** Searches every saved town and village, a moment after typing stops. */
+function usePlaceSearch(query: string, near: { latitude: number; longitude: number } | null) {
+  const [result, setResult] = useState<{ query: string; places: FoundPlace[] }>({ query: '', places: [] });
+  const latitude = near?.latitude;
+  const longitude = near?.longitude;
+  useEffect(() => {
+    let cancelled = false;
+    const timer = setTimeout(async () => {
+      let places: FoundPlace[] = [];
+      try {
+        const db = await openPlaces();
+        const from = latitude === undefined || longitude === undefined ? null : { latitude, longitude };
+        if (db) places = await searchPlaces(db, query, from);
+      } catch {
+        // The major cities are still listed.
+      }
+      if (!cancelled) setResult({ query, places });
+    }, SEARCH_DELAY_MS);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [query, latitude, longitude]);
+  return { places: result.query === query ? result.places : [], searching: result.query !== query };
+}
+
+/** Region and country, to tell apart places that share a name. */
+function describe(city: City | FoundPlace, language: 'en' | 'ar'): string | undefined {
+  if (!('region' in city)) return undefined;
+  const parts = [city.region[language], city.country[language]].filter(Boolean);
+  return parts.join(language === 'ar' ? '، ' : ', ') || undefined;
 }
 
 export default function LocationScreen() {
@@ -33,6 +70,9 @@ export default function LocationScreen() {
   const [query, setQuery] = useState('');
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<Exclude<RefreshResult, 'ok'> | null>(null);
+
+  const { places, searching } = usePlaceSearch(query.trim(), location);
+  const results = query.trim() ? mergeResults(searchCities(query), places) : searchCities('');
 
   const close = () => (router.canGoBack() ? router.back() : router.replace('/'));
 
@@ -52,8 +92,8 @@ export default function LocationScreen() {
       keyboardShouldPersistTaps="handled"
       keyboardDismissMode="on-drag"
       contentContainerStyle={{ padding: spacing.lg, paddingBottom: insets.bottom + spacing.xxl }}
-      data={searchCities(query)}
-      keyExtractor={(city) => `${city.countryCode}-${city.en}`}
+      data={results}
+      keyExtractor={(city) => ('id' in city ? String(city.id) : `${city.countryCode}-${city.en}`)}
       ListHeaderComponent={
         <View style={styles.header}>
           {busy ? (
@@ -89,13 +129,29 @@ export default function LocationScreen() {
           />
         </View>
       }
-      ListEmptyComponent={<Txt muted style={{ textAlign: 'center' }}>{t.location.noResults}</Txt>}
+      ListEmptyComponent={
+        searching ? (
+          <ActivityIndicator color={theme.accent} />
+        ) : (
+          <Txt muted style={{ textAlign: 'center' }}>{t.location.noResults}</Txt>
+        )
+      }
+      ListFooterComponent={
+        <Txt variant="caption" muted style={styles.source}>
+          {t.location.source}
+        </Txt>
+      }
       ItemSeparatorComponent={Divider}
       renderItem={({ item }) => (
         <View style={{ backgroundColor: theme.surface }}>
           <Row
             label={item[language]}
-            selected={location?.source === 'city' && location.name.en === item.en}
+            hint={describe(item, language)}
+            selected={
+              location?.source === 'city' &&
+              location.latitude === item.latitude &&
+              location.longitude === item.longitude
+            }
             onPress={() => {
               selectCity(item);
               close();
@@ -109,5 +165,6 @@ export default function LocationScreen() {
 
 const styles = StyleSheet.create({
   header: { gap: spacing.md, marginBottom: spacing.lg },
+  source: { textAlign: 'center', marginTop: spacing.lg },
   input: { height: 48, borderRadius: radius.sm, borderWidth: StyleSheet.hairlineWidth, paddingHorizontal: spacing.lg, fontSize: 16 },
 });

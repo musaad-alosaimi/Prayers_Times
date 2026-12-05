@@ -1,10 +1,12 @@
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 
-import { buildNotificationPlan } from './notification-plan';
+import { adhanIdFor, findAdhan, RETIRED_CHANNELS, type Adhan } from './adhan';
+import { buildNotificationPlan, type PlannedNotification } from './notification-plan';
 import { currentLanguage } from '@/i18n/language';
 import { STRINGS } from '@/i18n/strings';
 import { useSettings } from '@/store/settings';
+import AdhanNative from '../../modules/prayer-widget/adhan';
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -15,9 +17,44 @@ Notifications.setNotificationHandler({
   }),
 });
 
+const CHANNEL_IDS = { prayers: 'prayers', reminders: 'reminders' } as const;
+
+function chosenAdhan(id: string | undefined): Adhan {
+  return findAdhan(id ?? '', useSettings.getState().customAdhans);
+}
+
+function channelFor(entry: Pick<PlannedNotification, 'channel' | 'adhanId'>): string {
+  return entry.channel === 'adhan' ? chosenAdhan(entry.adhanId).channelId : CHANNEL_IDS[entry.channel];
+}
+
+function soundFor(entry: Pick<PlannedNotification, 'channel' | 'adhanId'>): string {
+  // Android 7 reads the sound from the notification itself, newer versions from the channel.
+  if (entry.channel !== 'adhan' || Platform.OS !== 'android') return 'default';
+  return chosenAdhan(entry.adhanId).file ?? 'default';
+}
+
+/** A channel's sound cannot change once created, so every recording has its own channel. */
+async function ensureAdhanChannel(adhan: Adhan): Promise<void> {
+  const text = STRINGS[currentLanguage()].notifications;
+  const name = `${text.channelAdhan}: ${adhan.title[currentLanguage()]}`;
+  if (adhan.file === null) {
+    // Imported recordings live outside the app, which the notification library cannot point to.
+    AdhanNative?.createChannel(adhan.channelId, name, adhan.sound);
+    return;
+  }
+  await Notifications.setNotificationChannelAsync(adhan.channelId, {
+    name,
+    importance: Notifications.AndroidImportance.MAX,
+    sound: adhan.file,
+    vibrationPattern: [0, 400, 200, 400],
+    lockscreenVisibility: Notifications.AndroidNotificationVisibility.PUBLIC,
+  });
+}
+
 async function ensureChannels(): Promise<void> {
   if (Platform.OS !== 'android') return;
   const text = STRINGS[currentLanguage()].notifications;
+  const { alerts } = useSettings.getState();
   try {
     await Notifications.setNotificationChannelAsync('prayers', {
       name: text.channelPrayers,
@@ -29,10 +66,20 @@ async function ensureChannels(): Promise<void> {
       name: text.channelReminders,
       importance: Notifications.AndroidImportance.HIGH,
     });
+    for (const id of RETIRED_CHANNELS) await Notifications.deleteNotificationChannelAsync(id);
+    if (alerts.sound !== 'adhan') return;
+    // Last, so that a problem with a sound file cannot stop the channels above.
+    for (const id of new Set([adhanIdFor('dhuhr', alerts), adhanIdFor('fajr', alerts)])) {
+      await ensureAdhanChannel(chosenAdhan(id));
+    }
   } catch (error) {
     // Alerts still arrive on the default channel.
     console.warn('Could not create notification channels', error);
   }
+}
+
+export async function removeAdhanChannel(channelId: string): Promise<void> {
+  if (Platform.OS === 'android') await Notifications.deleteNotificationChannelAsync(channelId);
 }
 
 export async function hasNotificationPermission(): Promise<boolean> {
@@ -47,6 +94,8 @@ export async function requestNotificationPermission(): Promise<boolean> {
 }
 
 async function reschedule(): Promise<void> {
+  // The web preview cannot schedule alerts.
+  if (Platform.OS === 'web') return;
   const settings = useSettings.getState();
   await Notifications.cancelAllScheduledNotificationsAsync();
   if (!settings.notificationsEnabled || !settings.location) return;
@@ -60,15 +109,16 @@ async function reschedule(): Promise<void> {
     alerts: settings.alerts,
     language: currentLanguage(),
     clock: settings.clock,
+    hijriOffset: settings.hijriOffset,
   });
   for (const entry of plan) {
     await Notifications.scheduleNotificationAsync({
       identifier: entry.id,
-      content: { title: entry.title, body: entry.body, sound: 'default', data: { url: entry.url } },
+      content: { title: entry.title, body: entry.body, sound: soundFor(entry), data: { url: entry.url } },
       trigger: {
         type: Notifications.SchedulableTriggerInputTypes.DATE,
         date: entry.date,
-        channelId: entry.channel,
+        channelId: channelFor(entry),
       },
     });
   }
@@ -87,12 +137,15 @@ export function rescheduleNotifications(): Promise<void> {
 export async function sendTestNotification(): Promise<void> {
   await ensureChannels();
   const text = STRINGS[currentLanguage()].notifications;
+  const { alerts } = useSettings.getState();
+  const test: Pick<PlannedNotification, 'channel' | 'adhanId'> =
+    alerts.sound === 'adhan' ? { channel: 'adhan', adhanId: alerts.adhanId } : { channel: 'prayers' };
   await Notifications.scheduleNotificationAsync({
-    content: { title: text.testTitle, body: text.testBody, sound: 'default' },
+    content: { title: text.testTitle, body: text.testBody, sound: soundFor(test) },
     trigger: {
       type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
       seconds: 3,
-      channelId: 'prayers',
+      channelId: channelFor(test),
     },
   });
 }

@@ -1,0 +1,10 @@
+[
+    {
+        "merged": "expo.modules.prayerwidget.prayer-widget-release-2:/drawable/prayer_widget_background.xml",
+        "source": "expo.modules.prayerwidget.prayer-widget-main-3:/drawable/prayer_widget_background.xml"
+    },
+    {
+        "merged": "expo.modules.prayerwidget.prayer-widget-release-2:/drawable/prayer_widget_highlight.xml",
+        "source": "expo.modules.prayerwidget.prayer-widget-main-3:/drawable/prayer_widget_highlight.xml"
+    }
+]

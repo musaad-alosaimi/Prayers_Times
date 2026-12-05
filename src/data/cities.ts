@@ -23,6 +23,8 @@ const ROWS: Row[] = [
   ['Dhahran', 'الظهران', 'SA', 26.2361, 50.0393, RIYADH],
   ['Al Ahsa', 'الأحساء', 'SA', 25.3787, 49.5883, RIYADH],
   ['Qatif', 'القطيف', 'SA', 26.5652, 50.0089, RIYADH],
+  ['Ras Tanura', 'رأس تنورة', 'SA', 26.7074, 50.0674, RIYADH],
+  ['Safwa', 'صفوى', 'SA', 26.6485, 49.9467, RIYADH],
   ['Jubail', 'الجبيل', 'SA', 27.0046, 49.646, RIYADH],
   ['Hafar Al-Batin', 'حفر الباطن', 'SA', 28.4328, 45.9708, RIYADH],
   ['Buraydah', 'بريدة', 'SA', 26.3592, 43.9818, RIYADH],
@@ -158,18 +160,25 @@ export function nearestCity(latitude: number, longitude: number): { city: City; 
   return { city: best, km: Math.sqrt(bestSquared) * 111 };
 }
 
+/**
+ * Lower case, without Arabic hamza, diacritic and apostrophe variations.
+ * scripts/update-places.py folds the saved place names the same way.
+ */
+export const foldName = (text: string) =>
+  text
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ًͯ-ٟ]/g, '')
+    .replace(/[أإآٱ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي')
+    .replace(/['`’‘ʼʻʿʾ]/g, '')
+    .replace(/-/g, ' ')
+    .trim();
+
 /** Matches either language and ignores Arabic hamza and diacritic variations. */
 export function searchCities(query: string): City[] {
-  const fold = (text: string) =>
-    text
-      .toLowerCase()
-      .normalize('NFD')
-      .replace(/[̀-ًͯ-ٟ]/g, '')
-      .replace(/[أإآٱ]/g, 'ا')
-      .replace(/ة/g, 'ه')
-      .replace(/ى/g, 'ي')
-      .trim();
-  const needle = fold(query);
+  const needle = foldName(query);
   if (!needle) return CITIES;
-  return CITIES.filter((city) => fold(city.en).includes(needle) || fold(city.ar).includes(needle));
+  return CITIES.filter((city) => foldName(city.en).includes(needle) || foldName(city.ar).includes(needle));
 }

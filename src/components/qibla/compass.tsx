@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Platform, StyleSheet, Text, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming, type SharedValue } from 'react-native-reanimated';
 import Svg, { Circle, G, Line, Path, Rect } from 'react-native-svg';
 
@@ -128,7 +128,8 @@ export function Compass({
 
 const styles = StyleSheet.create({
   pointer: { marginBottom: -2, zIndex: 1 },
-  dial: { direction: 'ltr' },
+  // Browsers reject this style, and there `left` is never mirrored anyway.
+  dial: Platform.OS === 'web' ? {} : { direction: 'ltr' },
   cardinal: {
     position: 'absolute',
     width: LABEL_WIDTH,

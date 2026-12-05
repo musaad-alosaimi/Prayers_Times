@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:id="@+id/widget_content"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  android:gravity="center_vertical"
+  android:orientation="vertical">
+
+  <LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:paddingHorizontal="4dp">
+
+    <TextView
+      android:id="@+id/place"
+      style="@style/PrayerWidgetCaption"
+      android:layout_width="0dp"
+      android:layout_weight="1"
+      android:text="@string/prayer_widget_name" />
+
+    <TextView
+      android:id="@+id/hijri"
+      style="@style/PrayerWidgetCaption"
+      android:layout_width="wrap_content" />
+  </LinearLayout>
+
+  <LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingHorizontal="4dp"
+    android:paddingVertical="2dp">
+
+    <TextView
+      android:id="@+id/next"
+      android:layout_width="0dp"
+      android:layout_height="wrap_content"
+      android:layout_weight="1"
+      android:ellipsize="end"
+      android:maxLines="1"
+      android:text="@string/prayer_widget_empty"
+      android:textColor="#FFFFFF"
+      android:textSize="18sp"
+      android:textStyle="bold" />
+
+    <Chronometer
+      android:id="@+id/countdown"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:textColor="#FFD879"
+      android:textSize="20sp"
+      android:textStyle="bold"
+      android:visibility="gone" />
+  </LinearLayout>
+
+  <LinearLayout
+    android:id="@+id/times"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:visibility="gone">
+    <LinearLayout android:id="@+id/cell0" style="@style/PrayerWidgetCell">
+      <TextView android:id="@+id/name0" style="@style/PrayerWidgetCellName" />
+      <TextView android:id="@+id/time0" style="@style/PrayerWidgetCellTime" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/cell1" style="@style/PrayerWidgetCell">
+      <TextView android:id="@+id/name1" style="@style/PrayerWidgetCellName" />
+      <TextView android:id="@+id/time1" style="@style/PrayerWidgetCellTime" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/cell2" style="@style/PrayerWidgetCell">
+      <TextView android:id="@+id/name2" style="@style/PrayerWidgetCellName" />
+      <TextView android:id="@+id/time2" style="@style/PrayerWidgetCellTime" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/cell3" style="@style/PrayerWidgetCell">
+      <TextView android:id="@+id/name3" style="@style/PrayerWidgetCellName" />
+      <TextView android:id="@+id/time3" style="@style/PrayerWidgetCellTime" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/cell4" style="@style/PrayerWidgetCell">
+      <TextView android:id="@+id/name4" style="@style/PrayerWidgetCellName" />
+      <TextView android:id="@+id/time4" style="@style/PrayerWidgetCellTime" />
+    </LinearLayout>
+  </LinearLayout>
+</LinearLayout>

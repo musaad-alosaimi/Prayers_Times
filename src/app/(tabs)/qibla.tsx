@@ -2,14 +2,15 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import * as Haptics from 'expo-haptics';
 import { router } from 'expo-router';
 import { useEffect, useRef } from 'react';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
+import { CalibrationOverlay, useCalibrationPrompt } from '@/components/qibla/calibration';
 import { Compass } from '@/components/qibla/compass';
-import { Button, Card, Divider, Row, Screen, Txt } from '@/components/ui';
+import { Button, Card, Chevron, Divider, Row, Screen, Txt } from '@/components/ui';
 import { useHeading } from '@/hooks/use-heading';
 import { useLanguage } from '@/i18n/language';
 import { localizeDigits } from '@/lib/format';
-import { distanceToKaabaKm, qiblaBearing, shortestTurn } from '@/lib/qibla';
+import { distanceToKaabaKm, isCompassReliable, qiblaBearing, shortestTurn } from '@/lib/qibla';
 import { useSettings, type SavedLocation } from '@/store/settings';
 import { radius, spacing, useTheme } from '@/theme';
 
@@ -40,7 +41,11 @@ function Qibla({ location }: { location: SavedLocation }) {
   const ready = reading.status === 'ready';
   const heading = ready ? reading.heading : 0;
   const turn = shortestTurn(heading, bearing);
-  const aligned = ready && Math.abs(turn) <= ALIGNED_DEGREES;
+  const reliable = ready && isCompassReliable(reading.accuracy);
+  const low = ready && !reliable;
+  const facing = ready && Math.abs(turn) <= ALIGNED_DEGREES;
+  const aligned = facing && reliable;
+  const calibration = useCalibrationPrompt(low, reliable);
 
   const wasAligned = useRef(false);
   useEffect(() => {
@@ -55,9 +60,10 @@ function Qibla({ location }: { location: SavedLocation }) {
   let status = t.qibla.holdFlat;
   if (reading.status === 'unavailable') status = t.qibla.unavailable;
   else if (aligned) status = t.qibla.aligned;
+  else if (facing) status = t.qibla.confirm;
   else if (ready) status = `${turn > 0 ? t.qibla.turnRight : t.qibla.turnLeft} ${degrees(Math.abs(turn))}`;
 
-  const warning = !ready ? null : reading.accuracy <= 1 ? t.qibla.calibrate : !reading.isTrueNorth ? t.qibla.magnetic : null;
+  const warning = !ready ? null : low ? t.qibla.calibrate : !reading.isTrueNorth ? t.qibla.magnetic : null;
 
   return (
     <Screen tab title={t.qibla.title}>
@@ -75,11 +81,18 @@ function Qibla({ location }: { location: SavedLocation }) {
       </View>
 
       {warning ? (
-        <Card style={styles.warning}>
-          <Ionicons name="warning-outline" size={20} color={theme.accent} />
-          <Txt variant="caption" style={{ flex: 1 }}>
-            {warning}
-          </Txt>
+        <Card>
+          <Pressable
+            style={styles.warning}
+            onPress={calibration.show}
+            disabled={!low}
+            accessibilityRole={low ? 'button' : undefined}>
+            <Ionicons name="warning-outline" size={20} color={theme.accent} />
+            <Txt variant="caption" style={{ flex: 1 }}>
+              {warning}
+            </Txt>
+            {low ? <Chevron /> : null}
+          </Pressable>
         </Card>
       ) : null}
 
@@ -100,6 +113,8 @@ function Qibla({ location }: { location: SavedLocation }) {
         <Divider />
         <Row icon="map-outline" label={t.settings.location} value={location.name[language]} onPress={() => router.push('/location')} />
       </Card>
+
+      <CalibrationOverlay visible={calibration.visible} done={calibration.done} onSkip={calibration.hide} />
     </Screen>
   );
 }

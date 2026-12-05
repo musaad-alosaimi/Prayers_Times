@@ -4,6 +4,10 @@ import { DEFAULT_CALC, type Place } from '@/lib/prayer-times';
 
 const riyadh: Place = { latitude: 24.7136, longitude: 46.6753, countryCode: 'SA', timeZone: 'Asia/Riyadh' };
 const alerts: AlertSettings = {
+  sound: 'default',
+  adhanId: 'haram',
+  fajrAdhanId: 'same',
+  suhoorMinutes: 0,
   prayers: { fajr: true, sunrise: false, dhuhr: true, asr: true, maghrib: true, isha: true },
   preReminderMinutes: 0,
   azkarReminders: false,

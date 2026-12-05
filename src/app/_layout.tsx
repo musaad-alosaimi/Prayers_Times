@@ -4,7 +4,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
 import { useEffect } from 'react';
-import { Appearance } from 'react-native';
+import { Appearance, Platform } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { useAppSync } from '@/hooks/use-app-sync';
@@ -33,7 +33,8 @@ export default function RootLayout() {
 
   useEffect(() => {
     // Native tabs and system controls follow the in-app theme choice too.
-    Appearance.setColorScheme(themeChoice === 'system' ? 'unspecified' : themeChoice);
+    // The web preview has no such control.
+    Appearance.setColorScheme?.(themeChoice === 'system' ? 'unspecified' : themeChoice);
   }, [themeChoice]);
 
   useEffect(() => {
@@ -50,8 +51,12 @@ export default function RootLayout() {
 
   // The layout follows the app language straight away. Native RTL (`syncLayoutDirection`) needs a
   // reload, and Expo Go resets it on every launch, so the screens do not depend on it.
+  // Browsers take the direction as an attribute, not as a style.
+  const rootProps =
+    Platform.OS === 'web' ? { dir: direction, style: { flex: 1 } } : { style: { flex: 1, direction } };
+
   return (
-    <GestureHandlerRootView style={{ flex: 1, direction }}>
+    <GestureHandlerRootView {...rootProps}>
       <LocaleProvider direction={direction}>
         <ThemeProvider
           value={{
@@ -72,6 +77,8 @@ export default function RootLayout() {
             <Stack.Screen name="azkar/[category]" options={{ title: t.azkar.title }} />
             <Stack.Screen name="tasbih" options={{ title: t.azkar.tasbih }} />
             <Stack.Screen name="timetable" options={{ title: t.timetable.title }} />
+            <Stack.Screen name="ramadan" options={{ title: t.ramadan.title }} />
+            <Stack.Screen name="mosques" options={{ title: t.mosques.title }} />
             <Stack.Screen name="location" options={{ title: t.location.title, presentation: 'modal' }} />
             <Stack.Screen name="settings/method" options={{ title: t.settings.method }} />
             <Stack.Screen name="settings/notifications" options={{ title: t.settings.notifications }} />
